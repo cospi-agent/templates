@@ -1,0 +1,29 @@
+# cf-workers 变体装配面(issue#1 / cospi#76 分期 2)。路径相对本文件;入口 worker.ts 的
+# fetch(Request) => Response。零 node:fs/child_process/sqlite/http 硬依赖;状态面走 DO SQLite 与 R2 两道缝。
+name = "cospi-cf-workers"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+# nodejs_compat 仅供 node:crypto(内容寻址 sha256,与 core stores.ts 同口径);其余 node: 面一律不进。
+compatibility_flags = ["nodejs_compat"]
+
+# 状态面①:DO SQLite——数据面(trigger/ticket/usage_ledger/domain_events)+ 会话/部署表
+# (SessionStore 五件套+检查点、DeployStore 激活链);SqliteDriver 同构可注入(core db.ts 驱动缝)。
+[[durable_objects.bindings]]
+name = "COSPI_DO"
+class_name = "CospiState"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["CospiState"]
+
+# 状态面②:R2 对象库——内容寻址 blob 与审计导出;取用统一 fetch(digest) → verify(hash) → materialize,
+# provider 可插拔(R2/KV/对象库,DESIGN §13)。
+[[r2_buckets.bindings]]
+name = "COSPI_OBJECTS"
+bucket_name = "cospi-objects"
+
+# 静态面板(可选):构建产物 web/ 挂 Workers Static Assets;SPA 回退与缓存语义照 daemon 映射(见 DEPLOY.md)。
+# [assets]
+# directory = "../../web"
+# not_found_handling = "single-page-application"
+# run_worker_first = ["/api/*"]

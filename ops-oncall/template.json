@@ -2,6 +2,7 @@
   "version": 1,
   "name": "ops-oncall",
   "description": "值班告警模板(team 扩展):ops-alert 告警 + approval-im 审批 + 值班 IM 渠道可选",
+  "target": "local",
   "plugins": [],
   "marketPlugins": [
     {
@@ -10,6 +11,8 @@
         "events",
         "effect"
       ],
+      "requires_host": [],
+      "min_core": "0.4.6",
       "note": "漂移/预算/故障告警",
       "default": true
     },
@@ -21,6 +24,8 @@
         "events",
         "trigger"
       ],
+      "requires_host": [],
+      "min_core": "0.4.6",
       "note": "审批消费插件",
       "default": true
     }
@@ -31,20 +36,33 @@
       "permissions": [
         "channel",
         "http"
-      ]
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core": "0.4.6"
     },
     {
       "name": "slack",
       "permissions": [
         "channel",
         "http"
-      ]
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core": "0.4.6"
     },
     {
       "name": "feishu",
       "permissions": [
         "channel"
-      ]
+      ],
+      "transport": "long-connection",
+      "requires_host": [
+        "long-connection",
+        "local-process"
+      ],
+      "min_core": "0.4.6",
+      "note": "长连接型:需外部桥接(常驻桥接进程持长连接,经 RemoteChannelAdapter 契约对接核心 ingest/出站;非 Node 目标生成期拦截,见 filter.mjs)"
     }
   ],
   "piExtensions": [],

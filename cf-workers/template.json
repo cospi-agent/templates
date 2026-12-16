@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "cf-workers",
+  "description": "cf-workers 变体(plain 起步,issue#1 / cospi#76 分期 2):fetch(Request)=>Response 入口 + DO SQLite/R2 状态缝 + SSE 状态推送;生成期按 provides_host 检测过滤长连接渠道与本机入口",
+  "target": "cf-workers",
+  "plugins": [],
+  "marketPlugins": [],
+  "channelChoices": [
+    {
+      "name": "telegram",
+      "permissions": ["channel", "http"],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core": "0.4.6"
+    },
+    {
+      "name": "slack",
+      "permissions": ["channel", "http"],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core": "0.4.6"
+    },
+    {
+      "name": "discord",
+      "permissions": ["channel", "http"],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core": "0.4.6"
+    }
+  ],
+  "piExtensions": [],
+  "skillChoices": [],
+  "configTemplates": [".env.example"],
+  "envVars": [
+    {
+      "name": "COSPI_TOKEN",
+      "required": true,
+      "note": "接入令牌(Wrangler secret 注入;面板与 cospi tui / cospi chat 统一凭 token 接入,COSPI_URL 面)"
+    },
+    {
+      "name": "COSPI_MODEL_URL",
+      "required": true,
+      "note": "模型上游地址(OpenAI 兼容 chat/completions)"
+    },
+    {
+      "name": "COSPI_MODEL_KEY",
+      "required": true,
+      "note": "模型上游凭据(Wrangler secret 注入;env:VAR 唯一姿势,绝不落盘)"
+    },
+    {
+      "name": "COSPI_MODEL_ID",
+      "required": true,
+      "note": "模型标识(usage_ledger 落账面 model_id)"
+    }
+  ],
+  "overlay": ["config"]
+}

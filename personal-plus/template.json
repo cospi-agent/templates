@@ -2,19 +2,30 @@
   "version": 1,
   "name": "personal-plus",
   "description": "个人数字员工扩展版:personal 基线 + 多机 node-sync + worker 长任务压缩",
+  "target": "local",
   "plugins": [
     {
       "name": "webapp",
       "permissions": [
         "channel",
         "http"
-      ]
+      ],
+      "requires_host": [
+        "local-process"
+      ],
+      "min_core": "0.4.6",
+      "note": "Node 常驻宿主面(daemon 监听);workers 目标由入口 fetch 面 + Static Assets 承接,不生成"
     },
     {
       "name": "archive",
       "permissions": [
         "cron"
       ],
+      "requires_host": [
+        "local-process"
+      ],
+      "min_core": "0.4.6",
+      "note": "本地进程面(现行实现含本地 git 归档导出;SessionStore 口径/去 Git 化收窄后随 manifest 同步)",
       "config": {
         "interval_s": 900,
         "sessions": true
@@ -28,6 +39,8 @@
         "cron",
         "submit"
       ],
+      "requires_host": [],
+      "min_core": "0.4.6",
       "config": {
         "interval_s": 86400,
         "alias": "worker"
@@ -42,6 +55,8 @@
         "cron",
         "submit"
       ],
+      "requires_host": [],
+      "min_core": "0.4.6",
       "note": "Skill 自动提炼",
       "default": true
     },
@@ -54,7 +69,11 @@
         "events",
         "knowledge"
       ],
-      "note": "多机 Git 同步与离线事实合回(issue#52 原语)"
+      "requires_host": [
+        "local-process"
+      ],
+      "min_core": "0.4.6",
+      "note": "多机 Git 同步与离线事实合回(issue#52 原语;本地进程面,版本对象传输口径收窄后随 manifest 同步)"
     }
   ],
   "channelChoices": [
@@ -63,14 +82,20 @@
       "permissions": [
         "channel",
         "http"
-      ]
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core": "0.4.6"
     },
     {
       "name": "discord",
       "permissions": [
         "channel",
         "http"
-      ]
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core": "0.4.6"
     }
   ],
   "piExtensions": [

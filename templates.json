@@ -1,7 +1,8 @@
 {
-  "_说明": "cospi 官方模板索引(issue#57):templates.<短名> → repo/ref/subdir 或 url。消费方 packages/cli/src/template.ts resolveFromRegistry;所有模板同受 template.json 四道安全硬闸(敏感文件/明文密钥/越权穿越/初始提交一致性)约束。",
+  "_说明": "cospi 官方模板索引(issue#57):templates.<短名> → repo/ref/subdir 或 url。消费方 packages/cli/src/template.ts resolveFromRegistry;所有模板同受 template.json 四道安全硬闸(敏感文件/明文密钥/越权穿越/初始提交一致性)约束。issue#1 起声明面带 target/transport/requires_host/min_core,生成期过滤口径见 filter.mjs。",
   "templates": {
     "ops-oncall": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "ops-oncall" },
-    "personal-plus": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "personal-plus" }
+    "personal-plus": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "personal-plus" },
+    "cf-workers": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "cf-workers" }
   }
 }
