@@ -3,22 +3,97 @@
   "name": "personal-plus",
   "description": "个人数字员工扩展版:personal 基线 + 多机 node-sync + worker 长任务压缩",
   "plugins": [
-    { "name": "webapp", "permissions": ["channel", "http"] },
-    { "name": "archive", "permissions": ["cron"], "config": { "interval_s": 900, "sessions": true } }
+    {
+      "name": "webapp",
+      "permissions": [
+        "channel",
+        "http"
+      ]
+    },
+    {
+      "name": "archive",
+      "permissions": [
+        "cron"
+      ],
+      "config": {
+        "interval_s": 900,
+        "sessions": true
+      }
+    }
   ],
   "marketPlugins": [
-    { "name": "self-review", "permissions": ["cron", "submit"], "config": { "interval_s": 86400, "alias": "worker" }, "note": "定期复盘" },
-    { "name": "skill-distill", "permissions": ["events", "cron", "submit"], "note": "Skill 自动提炼" },
-    { "name": "node-sync", "permissions": ["cron", "sync", "submit", "events", "knowledge"], "note": "多机 Git 同步与离线事实合回(issue#52 原语)" }
+    {
+      "name": "self-review",
+      "permissions": [
+        "cron",
+        "submit"
+      ],
+      "config": {
+        "interval_s": 86400,
+        "alias": "worker"
+      },
+      "note": "定期复盘",
+      "default": true
+    },
+    {
+      "name": "skill-distill",
+      "permissions": [
+        "events",
+        "cron",
+        "submit"
+      ],
+      "note": "Skill 自动提炼",
+      "default": true
+    },
+    {
+      "name": "node-sync",
+      "permissions": [
+        "cron",
+        "sync",
+        "submit",
+        "events",
+        "knowledge"
+      ],
+      "note": "多机 Git 同步与离线事实合回(issue#52 原语)"
+    }
   ],
   "channelChoices": [
-    { "name": "telegram", "permissions": ["channel", "http"] },
-    { "name": "discord", "permissions": ["channel", "http"] }
+    {
+      "name": "telegram",
+      "permissions": [
+        "channel",
+        "http"
+      ]
+    },
+    {
+      "name": "discord",
+      "permissions": [
+        "channel",
+        "http"
+      ]
+    }
   ],
   "piExtensions": [
-    { "name": "auto-compact", "source": "npm:Chasen-Liao/pi-auto-compact", "mode": "worker", "aliases": ["worker"], "default": true, "note": "worker 上下文自动压缩" }
+    {
+      "name": "auto-compact",
+      "source": "npm:Chasen-Liao/pi-auto-compact",
+      "mode": "worker",
+      "aliases": [
+        "worker"
+      ],
+      "default": true,
+      "note": "worker 上下文自动压缩"
+    }
   ],
-  "configTemplates": [".env.example"],
-  "envVars": [{ "name": "WEB_TOKEN", "required": false, "note": "webapp 渠道访问令牌" }],
+  "configTemplates": [
+    ".env.example"
+  ],
+  "envVars": [
+    {
+      "name": "WEB_TOKEN",
+      "required": false,
+      "note": "webapp 渠道访问令牌"
+    }
+  ],
   "overlay": []
 }

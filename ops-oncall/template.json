@@ -4,13 +4,48 @@
   "description": "值班告警模板(team 扩展):ops-alert 告警 + approval-im 审批 + 值班 IM 渠道可选",
   "plugins": [],
   "marketPlugins": [
-    { "name": "ops-alert", "permissions": ["events", "effect"], "note": "漂移/预算/故障告警" },
-    { "name": "approval-im", "permissions": ["effect", "http", "events", "trigger"], "note": "审批消费插件" }
+    {
+      "name": "ops-alert",
+      "permissions": [
+        "events",
+        "effect"
+      ],
+      "note": "漂移/预算/故障告警",
+      "default": true
+    },
+    {
+      "name": "approval-im",
+      "permissions": [
+        "effect",
+        "http",
+        "events",
+        "trigger"
+      ],
+      "note": "审批消费插件",
+      "default": true
+    }
   ],
   "channelChoices": [
-    { "name": "telegram", "permissions": ["channel", "http"] },
-    { "name": "slack", "permissions": ["channel", "http"] },
-    { "name": "feishu", "permissions": ["channel"] }
+    {
+      "name": "telegram",
+      "permissions": [
+        "channel",
+        "http"
+      ]
+    },
+    {
+      "name": "slack",
+      "permissions": [
+        "channel",
+        "http"
+      ]
+    },
+    {
+      "name": "feishu",
+      "permissions": [
+        "channel"
+      ]
+    }
   ],
   "piExtensions": [],
   "configTemplates": [],
