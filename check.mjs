@@ -82,6 +82,22 @@ for (const [name, entry] of Object.entries(idx.templates ?? {})) {
 }
 if (Object.keys(idx.templates ?? {}).length === 0) bad("索引为空:至少收录 1 个模板");
 
+// 锁版纪律(cospi#73):wrangler 钉版单一真源在此;cf-workers 部署文档里的 npx wrangler@ 必须同钉同版,
+// `<精确版>` 占位符不许残留(主仓 package.json/lockfile 钉 4.172.1,两边同源)。
+const WRANGLER = "4.172.1";
+{
+  const deployDoc = join(root, "cf-workers", "config", "cf-workers", "DEPLOY.md");
+  if (!existsSync(deployDoc)) bad("cf-workers:缺 config/cf-workers/DEPLOY.md");
+  else {
+    const text = readFileSync(deployDoc, "utf8");
+    if (text.includes("<精确版>")) bad("DEPLOY.md:wrangler 占位符 <精确版> 未落实为精确版本");
+    const pins = [...text.matchAll(/npx wrangler@([^\s`]+)/g)].map((m) => m[1]);
+    if (pins.length === 0) bad("DEPLOY.md:缺 npx wrangler@<精确版> 钉版命令");
+    for (const p of pins) if (p !== WRANGLER) bad(`DEPLOY.md:wrangler 钉版不一致(${p} ≠ ${WRANGLER})`);
+    ok(`wrangler 钉版一致:${WRANGLER}(${pins.length} 处)`);
+  }
+}
+
 // ---- issue#1 生成期过滤口径断言(验收:选长连接渠道明确标注/拦截;跳过≠失败、绝不静默降级放行) ----
 {
   const oncall = contracts.get("ops-oncall");
