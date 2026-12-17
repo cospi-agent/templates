@@ -117,5 +117,17 @@ const WRANGLER = "4.172.1";
   }
   ok("生成期过滤口径断言:长连接/本机入口按 provides_host 拦截且必带标注");
 }
+// issue#80:内置件声明面统一(webapp/console)——五类声明带齐 + 键口径(name 主键/module 落盘路径)。
+for (const t of ["ops-oncall", "personal-plus", "cf-workers"]) {
+  const c = JSON.parse(readFileSync(`${t}/template.json`, "utf8"));
+  for (const name of ["webapp", "console"]) {
+    const e = (c.plugins ?? []).find((x) => x.name === name);
+    if (!e) { fails++; console.error(`FAIL ${t}: 缺 ${name} 声明条目`); continue; }
+    if (!e.module) { fails++; console.error(`FAIL ${t}/${name}: 缺 module(键口径 name 主键 + 落盘路径)`); }
+    if (!Array.isArray(e.requires_host)) { fails++; console.error(`FAIL ${t}/${name}: 缺 requires_host(edge-ok=[])`); }
+    if (!e.min_core_version) { fails++; console.error(`FAIL ${t}/${name}: 缺 min_core_version`); }
+    if (e.manifest_version !== 1) { fails++; console.error(`FAIL ${t}/${name}: manifest_version≠1`); }
+  }
+}
 console.log(fails ? `check: ${fails} 处失败` : "check: templates.json 与模板契约一致 ✓");
 if (fails) process.exit(1);

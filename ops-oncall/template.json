@@ -3,7 +3,33 @@
   "name": "ops-oncall",
   "description": "值班告警模板(team 扩展):ops-alert 告警 + approval-im 审批 + 值班 IM 渠道可选",
   "target": "local",
-  "plugins": [],
+  "plugins": [
+    {
+      "name": "webapp",
+      "module": "plugins/webapp.ts",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.4.4",
+      "manifest_version": 1,
+      "note": "内嵌 WebApp 路由/页面(内置件 edge-ok);workers 目标可选(入口 fetch 面 + Static Assets 承接页面)"
+    },
+    {
+      "name": "console",
+      "module": "plugins/console.ts",
+      "permissions": [
+        "channel",
+        "submit",
+        "events"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.4.4",
+      "manifest_version": 1,
+      "note": "控制台输出面(内置件 edge-ok);workers 目标可选"
+    }
+  ],
   "marketPlugins": [
     {
       "name": "ops-alert",

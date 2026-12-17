@@ -10,11 +10,11 @@
         "channel",
         "http"
       ],
-      "requires_host": [
-        "local-process"
-      ],
+      "requires_host": [],
       "min_core_version": "0.4.6",
-      "note": "Node 常驻宿主面(daemon 监听);workers 目标由入口 fetch 面 + Static Assets 承接,不生成"
+      "note": "内嵌 WebApp 路由/页面(内置件 edge-ok);workers 目标可选(入口 fetch 面 + Static Assets 承接页面)",
+      "module": "plugins/webapp.ts",
+      "manifest_version": 1
     },
     {
       "name": "archive",
@@ -30,6 +30,19 @@
         "interval_s": 900,
         "sessions": true
       }
+    },
+    {
+      "name": "console",
+      "module": "plugins/console.ts",
+      "permissions": [
+        "channel",
+        "submit",
+        "events"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.4.4",
+      "manifest_version": 1,
+      "note": "控制台输出面(内置件 edge-ok);workers 目标可选"
     }
   ],
   "marketPlugins": [

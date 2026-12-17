@@ -3,26 +3,61 @@
   "name": "cf-workers",
   "description": "cf-workers 变体(plain 起步,issue#1 / cospi#76 分期 2):fetch(Request)=>Response 入口 + DO SQLite/R2 状态缝 + SSE 状态推送;生成期按 provides_host 检测过滤长连接渠道与本机入口",
   "target": "cf-workers",
-  "plugins": [],
+  "plugins": [
+    {
+      "name": "webapp",
+      "module": "plugins/webapp.ts",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.4.4",
+      "manifest_version": 1,
+      "note": "内嵌 WebApp 路由/页面(内置件 edge-ok);workers 目标可选(入口 fetch 面 + Static Assets 承接页面)"
+    },
+    {
+      "name": "console",
+      "module": "plugins/console.ts",
+      "permissions": [
+        "channel",
+        "submit",
+        "events"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.4.4",
+      "manifest_version": 1,
+      "note": "控制台输出面(内置件 edge-ok);workers 目标可选"
+    }
+  ],
   "marketPlugins": [],
   "channelChoices": [
     {
       "name": "telegram",
-      "permissions": ["channel", "http"],
+      "permissions": [
+        "channel",
+        "http"
+      ],
       "transport": "webhook",
       "requires_host": [],
       "min_core_version": "0.4.6"
     },
     {
       "name": "slack",
-      "permissions": ["channel", "http"],
+      "permissions": [
+        "channel",
+        "http"
+      ],
       "transport": "webhook",
       "requires_host": [],
       "min_core_version": "0.4.6"
     },
     {
       "name": "discord",
-      "permissions": ["channel", "http"],
+      "permissions": [
+        "channel",
+        "http"
+      ],
       "transport": "webhook",
       "requires_host": [],
       "min_core_version": "0.4.6"
@@ -30,7 +65,9 @@
   ],
   "piExtensions": [],
   "skillChoices": [],
-  "configTemplates": [".env.example"],
+  "configTemplates": [
+    ".env.example"
+  ],
   "envVars": [
     {
       "name": "COSPI_TOKEN",
@@ -53,5 +90,7 @@
       "note": "模型标识(usage_ledger 落账面 model_id)"
     }
   ],
-  "overlay": ["config"]
+  "overlay": [
+    "config"
+  ]
 }
