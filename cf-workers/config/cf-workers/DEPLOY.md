@@ -37,13 +37,18 @@ npx wrangler@<精确版> dev --config config/cf-workers/wrangler.toml
   面板与 `cospi tui` / `cospi chat` 统一凭 token 接入:设 `COSPI_URL` 为 Workers 域名即可(守住
   HTTP API + token 鉴权 + 事件流契约,未来 desktop / app 端同一契约零后端改动);
 - **静态面板** → Workers Static Assets:构建产物 `web/` 挂 `[assets]`(wrangler.toml 已留位,
-  `not_found_handling = "single-page-application"` 承接 SPA 深链回退);缓存语义照 daemon 映射,`web/_headers`:
+  `not_found_handling = "single-page-application"` 承接 SPA 深链回退);缓存语义照 daemon 映射
+  (index no-store / 哈希资产 immutable,与 daemon `mountPanel` 同语义)——`web/_headers` 落位是
+  **部署步骤**(vite 构建会清空 `web/`,每次构建后、`wrangler deploy` 前写一次):
 
-  ```
+  ```sh
+  cat > web/_headers <<'EOF'
   /index.html
-  Cache-Control: no-store
+    Cache-Control: no-store
+
   /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+    Cache-Control: public, max-age=31536000, immutable
+  EOF
   ```
 
 - **实时推送**:先 SSE(Workers 流式、无 DO 依赖);WebSocket Hibernation(需 DO)后置;
