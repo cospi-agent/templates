@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 export const HOST_CAPABILITIES = ["long-connection", "local-process", "stdio"];
 /** 渠道 transport 派生字段(仅两项;long-connection 项的派生,展示/过滤用,不入词表)。 */
 export const TRANSPORTS = ["webhook", "long-connection"];
+/** cospi#111 登记口径短语(裁决真源 Discussion #102 v1.2/v1.2.1;与主仓 tools/capability-registration-test.mjs 同源,全链零拼写漂移)。 */
+export const PERIODIC_NOTE = "由外部调度触发(Event 源:CF Cron Triggers 打入,见 DEPLOY.md)";
+export const MASTRA_WARN = "Mastra 处理器(runtime 能力位):基座兼容风险,装载期警告不硬拦";
 
 /** 宿主能力检测(镜像主仓 detectHostCapabilities):Node 常驻宿主=长连接/子进程/stdio 全量;非 Node=空。 */
 export function detectHostCapabilities() {
@@ -31,9 +34,11 @@ export function gateReason(entry, provides, transport) {
   const missing = requires.filter((c) => !provides.includes(c));
   if (missing.length === 0) return null;
   const base = `缺宿主能力 ${missing.join("/")}(${requires.join(",")} ⊄ provides_host=${provides.join(",") || "无"})`;
+  // cospi#111:agent 发现类(note 标注「发现」)= requires_host 登记;拦截带 ACP 网络注册指引(core/daemon 永不扫描)。
+  const acp = String(entry.note ?? "").includes("发现") ? ";cf-workers 形态只认 ACP 网络注册(agent 发现=插件声明扫描规则、CLI 执行扫描登记注册表)" : "";
   return transport === "long-connection"
     ? `需外部桥接(常驻桥接进程持长连接,经 RemoteChannelAdapter 契约对接核心 ingest/出站):${base}`
-    : base;
+    : base + acp;
 }
 
 /**
@@ -54,14 +59,26 @@ export function filterForTarget(contract, opts = {}) {
     }
     return keep;
   };
-  return {
+  const plan = {
     target,
     provides,
     channels: pick(contract.channelChoices, "channel"),
     plugins: pick(contract.plugins, "plugin"),
     marketPlugins: pick(contract.marketPlugins, "marketPlugin"),
     dropped,
+    annotations: [],
+    warnings: [],
   };
+  // cospi#111 四类能力位生成期口径(零新机制,全按既有声明面表达):
+  //  周期任务类(permissions 含 cron)= 外部调度 Event 源——cf-workers 无常驻调度,降级标注「由外部调度触发」;
+  //  Mastra 处理器(note 标注「Mastra」)= runtime 能力位——放行 + 装载期警告不硬拦;Inbox 全文搜索 = 可选能力位,零闸。
+  for (const [kind, list] of [["channel", plan.channels], ["plugin", plan.plugins], ["marketPlugin", plan.marketPlugins]]) {
+    for (const e of list) {
+      if (target === "cf-workers" && (e.permissions ?? []).includes("cron")) plan.annotations.push({ name: e.name, kind, note: PERIODIC_NOTE });
+      if (String(e.note ?? "").includes("Mastra")) plan.warnings.push({ name: e.name, kind, note: MASTRA_WARN });
+    }
+  }
+  return plan;
 }
 
 // ---- CLI 参考面:node filter.mjs <模板名|template.json 路径> [--target local|cf-workers] [--channels a,b] ----

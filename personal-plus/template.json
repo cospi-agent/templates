@@ -130,7 +130,8 @@
     {
       "name": "WEB_TOKEN",
       "required": false,
-      "note": "webapp 渠道访问令牌"
+      "secret": true,
+      "desc": "webapp 渠道访问令牌"
     }
   ],
   "overlay": []

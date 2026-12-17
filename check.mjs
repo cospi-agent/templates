@@ -16,7 +16,8 @@ const FLAT = /^[a-z0-9][a-z0-9._-]{0,63}$/i;
 const SENSITIVE = /(^|\/)(\.env$|.*\.(secret|pem)$|cospi\.db.*)/;
 const INLINE_SECRET = /("(?:key|token|secret|apiKey|app_secret|webhook_secret)"\s*:\s*"(?!env:)[^"]{4,}")/;
 const OVERLAY_OK = new Set(["skills", "hooks", "workflows", "config", "pi-extensions"]);
-const ROOT_FILES_OK = new Set([".env.example", "oauth.json", "otlp.json", "principals.json"]);
+// templates#2:底座镜像文件(soul.md/AGENTS.md)入可写根面——镜像纪律见 AGENTS.md「底座镜像纪律」,diff 断言在本文件尾部。
+const ROOT_FILES_OK = new Set([".env.example", "oauth.json", "otlp.json", "principals.json", "soul.md", "AGENTS.md"]);
 const MINCORE = /^\d+\.\d+\.\d+$/;
 const TARGETS = new Set(["local", "cf-workers"]);
 const contracts = new Map();
@@ -128,6 +129,68 @@ for (const t of ["ops-oncall", "personal-plus", "cf-workers"]) {
     if (!e.min_core_version) { fails++; console.error(`FAIL ${t}/${name}: 缺 min_core_version`); }
     if (e.manifest_version !== 1) { fails++; console.error(`FAIL ${t}/${name}: manifest_version≠1`); }
   }
+}
+// ---- templates#2/env 声明纪律(marketplace#21 同款):desc 必填写人话、凭据类必 secret: true ----
+const SECRET_NAME = /(TOKEN|SECRET|PASSWORD|PASSWD|API_?KEY|ACCESS_?KEY|PRIVATE_?KEY|AES_KEY|OAUTH|_AK$)/;
+const DESC_FILLER = /^(env|environment)[ _-]?(var|variable)s?$|^env$|^环境变量$/i;
+for (const [n, c] of contracts) {
+  for (const v of c.envVars ?? []) {
+    if (!/^[A-Z][A-Z0-9_]{0,63}$/.test(v.name)) bad(`${n}:envVars.name 不合法 ${v.name}`);
+    if (typeof v.desc !== "string" || !v.desc.trim() || DESC_FILLER.test(v.desc.trim()) || v.desc.trim() === v.name) bad(`${n}:envVars.${v.name} desc 必填写人话(禁废话/名字复读)`);
+    if (v.secret !== undefined && typeof v.secret !== "boolean") bad(`${n}:envVars.${v.name} secret 只认布尔`);
+    if (SECRET_NAME.test(v.name) && v.secret !== true) bad(`${n}:envVars.${v.name} 凭据类必标 secret: true(脱敏联动硬门)`);
+    if (v.required !== undefined && typeof v.required !== "boolean") bad(`${n}:envVars.${v.name} required 只认布尔`);
+    if (v.note !== undefined) bad(`${n}:envVars.${v.name} 用 desc 不用 note(marketplace#21 词表)`);
+  }
+}
+ok("env 声明纪律(desc 人话/凭据类 secret 标记):marketplace#21 同款硬门");
+
+// ---- templates#2 底座镜像断言(真相源=核心仓 packages/cli/builtin/templates/;差异仅限 workers 适配块) ----
+{
+  // 真相源=核心仓 packages/cli/templates(源码布局,运行时优先);packages/cli/builtin/templates=stage-builtin 发包暂存拷贝,兜底。
+  const candidates = process.env.COSPI_REPO
+    ? [join(process.env.COSPI_REPO, "packages", "cli", "templates"), join(process.env.COSPI_REPO, "packages", "cli", "builtin", "templates")]
+    : [resolve(root, "..", "cospi", "packages", "cli", "templates"), resolve(root, "..", "cospi", "packages", "cli", "builtin", "templates")];
+  const coreRoot = candidates.find((p) => existsSync(p)) ?? candidates[0];
+  const stripWorkers = (t) => t.replace(/<!-- cospi:workers:start -->[\s\S]*?<!-- \/cospi:workers:end -->/g, "").trim();
+  for (const f of ["soul.md", "AGENTS.md"]) {
+    const mirror = join(root, "cf-workers", f);
+    if (!existsSync(mirror)) {
+      bad(`cf-workers:缺底座镜像 ${f}`);
+      continue;
+    }
+    const text = readFileSync(mirror, "utf8");
+    const starts = (text.match(/<!-- cospi:workers:start -->/g) ?? []).length;
+    const ends = (text.match(/<!-- \/cospi:workers:end -->/g) ?? []).length;
+    if (starts !== 1 || ends !== 1) bad(`cf-workers/${f}:workers 适配块标记不成对(start=${starts} end=${ends})`);
+    const core = join(coreRoot, f);
+    if (existsSync(core)) {
+      if (stripWorkers(text) !== readFileSync(core, "utf8").trim()) bad(`cf-workers/${f}:与核心仓真相源不一致(差异仅限 workers 适配块)`);
+      else ok(`cf-workers/${f}:底座镜像与真相源一致(差异仅限 workers 适配块)`);
+    } else {
+      ok(`cf-workers/${f}:workers 适配块标记成对(核心仓未检出,镜像 diff 跳过:${coreRoot})`);
+    }
+  }
+}
+
+// ---- cospi#111 四类能力位生成期口径断言(裁决真源 Discussion #102 v1.2/v1.2.1) ----
+{
+  const periodic = { name: "decision-archiver", permissions: ["cron", "effect"], requires_host: [], min_core_version: "0.3.0" };
+  const discovery = { name: "agent-discovery", permissions: ["exec"], requires_host: ["local-process"], min_core_version: "0.3.0", note: "agent 发现:插件声明扫描规则,CLI 执行扫描登记注册表" };
+  const mastra = { name: "triage-processor", permissions: ["submit"], requires_host: [], min_core_version: "0.3.0", note: "Mastra workflow 处理器" };
+  const inbox = { name: "inbox-search", permissions: ["submit"], requires_host: [], min_core_version: "0.3.0" };
+  const plan = filterForTarget(
+    { version: 1, name: "synthetic", target: "cf-workers", plugins: [periodic, discovery, mastra, inbox] },
+    { target: "cf-workers", provides: [] },
+  );
+  const per = plan.annotations.find((x) => x.name === "decision-archiver");
+  if (!per || !per.note.includes("由外部调度触发")) bad("能力位口径:周期类(cf-workers)须降级标注「由外部调度触发」");
+  const drop = plan.dropped.find((x) => x.name === "agent-discovery");
+  if (!drop || !drop.reason.includes("ACP 网络注册")) bad("能力位口径:发现类拦截须带「cf-workers 形态只认 ACP 网络注册」指引");
+  if (!plan.warnings.some((x) => x.name === "triage-processor")) bad("能力位口径:Mastra 处理器须警告不硬拦");
+  if (!plan.plugins.some((x) => x.name === "triage-processor")) bad("能力位口径:Mastra 处理器不得被硬拦");
+  if (!plan.plugins.some((x) => x.name === "inbox-search")) bad("能力位口径:Inbox 全文搜索=可选能力位零闸");
+  ok("四类能力位生成期口径:周期降级标注/发现拦截带指引/Mastra 警告不硬拦/Inbox 零闸");
 }
 console.log(fails ? `check: ${fails} 处失败` : "check: templates.json 与模板契约一致 ✓");
 if (fails) process.exit(1);
