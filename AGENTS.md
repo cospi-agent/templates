@@ -25,6 +25,6 @@ node check.mjs
 
 ## 4. 声明面与生成期过滤（issue#1，口径真源 DESIGN.md §4 与 filter.mjs）
 
-- `template.json` 声明面字段：`target`（`local` | `cf-workers`，缺省 `local`）；channelChoices 逐条带 `transport`（`webhook` | `long-connection`，派生字段）与 `requires_host`/`min_core`；plugins/marketPlugins 带 `requires_host`（可为空数组，须显式）与 `min_core`（x.y.z）。
+- `template.json` 声明面字段：`target`（`local` | `cf-workers`，缺省 `local`）；channelChoices 逐条带 `transport`（`webhook` | `long-connection`，派生字段）与 `requires_host`/`min_core_version`；plugins/marketPlugins 带 `requires_host`（可为空数组，须显式）与 `min_core_version`（x.y.z）。
 - 硬约束（`check.mjs` 强校验）：`requires_host` 只认封闭三项 `long-connection`/`local-process`/`stdio`；`transport=long-connection` 必须 `requires_host` 含 `long-connection` 且 note 标注「需外部桥接」；`target=cf-workers` 模板声明面不得含 long-connection 渠道（不给选）。
 - `requires_host` 按条目现行实现硬依赖诚实声明（宁多勿少，fail-closed）；实现收窄后随 manifest 同步收窄。

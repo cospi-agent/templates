@@ -1,6 +1,6 @@
 // issue#57 索引与模板同步守卫:校验 templates.json 索引 ↔ 各模板 template.json 契约,零依赖(node 直跑)。
 // 规则:索引名扁平合法;条目 repo|url 至少一个,ref/subdir 无穿越;模板 version=1、name 一致、overlay 白名单、无敏感文件、无明文密钥特征。
-// issue#1 生成期过滤口径:target/transport/requires_host/min_core 声明面强校验 + filter.mjs 过滤断言(标注/拦截)。
+// issue#1 生成期过滤口径:target/transport/requires_host/min_core_version 声明面强校验 + filter.mjs 过滤断言(标注/拦截)。
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { HOST_CAPABILITIES, TRANSPORTS, filterForTarget } from "./filter.mjs";
@@ -40,12 +40,12 @@ for (const [name, entry] of Object.entries(idx.templates ?? {})) {
   if (c.version !== 1) bad(`${name}:template.json version 须为 1`);
   if (c.name !== name) bad(`${name}:契约 name 与索引名不一致(${c.name})`);
   contracts.set(name, c);
-  // issue#1 声明面:target 形态 + 渠道/插件 transport 派生字段与 requires_host/min_core(词表封闭三项)。
+  // issue#1 声明面:target 形态 + 渠道/插件 transport 派生字段与 requires_host/min_core_version(词表封闭三项)。
   if (c.target !== undefined && !TARGETS.has(c.target)) bad(`${name}:target 只认 local|cf-workers(${c.target})`);
   const chanOf = (c.channelChoices ?? []).map((x) => (typeof x === "string" ? { name: x } : x));
   for (const ch of chanOf) {
     if (!TRANSPORTS.includes(ch.transport)) bad(`${name}:${ch.name} 缺 transport 派生字段(webhook|long-connection)`);
-    if (!MINCORE.test(String(ch.min_core ?? ""))) bad(`${name}:${ch.name} 缺 min_core(x.y.z)`);
+    if (!MINCORE.test(String(ch.min_core_version ?? ""))) bad(`${name}:${ch.name} 缺 min_core_version(x.y.z)`);
     if (!Array.isArray(ch.requires_host)) bad(`${name}:${ch.name} 缺 requires_host 声明(可为空数组,须显式)`);
     else {
       if (ch.requires_host.some((h) => !HOST_CAPABILITIES.includes(h))) bad(`${name}:${ch.name} requires_host 出封闭词表(${HOST_CAPABILITIES.join("/")})`);
@@ -57,7 +57,7 @@ for (const [name, entry] of Object.entries(idx.templates ?? {})) {
   for (const p of [...(c.plugins ?? []), ...(c.marketPlugins ?? [])]) {
     if (!Array.isArray(p.requires_host)) bad(`${name}:${p.name} 缺 requires_host 声明(可为空数组,须显式)`);
     else if (p.requires_host.some((h) => !HOST_CAPABILITIES.includes(h))) bad(`${name}:${p.name} requires_host 出封闭词表`);
-    if (!MINCORE.test(String(p.min_core ?? ""))) bad(`${name}:${p.name} 缺 min_core(x.y.z)`);
+    if (!MINCORE.test(String(p.min_core_version ?? ""))) bad(`${name}:${p.name} 缺 min_core_version(x.y.z)`);
   }
   for (const d of c.overlay ?? []) if (!OVERLAY_OK.has(String(d).replace(/\/$/, ""))) bad(`${name}:overlay 目录不在白名单 ${d}`);
   const declaredOverlay = new Set((c.overlay ?? []).map((d) => String(d).replace(/\/+$/, "")));

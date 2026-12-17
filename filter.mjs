@@ -1,8 +1,8 @@
 // 生成期渠道/插件过滤口径(issue#1;消费主仓 cospi#75 §3.1 provides_host 检测与装载闸语义)。
 // 目标形态 target(local | cf-workers)× provides_host(词表封闭三项;非 Node 运行时=空)。
 // 本文件是「生成期过滤」规则的单一真源(check.mjs 以它做测试断言);语义与主仓 hostGateReason 对齐:
-// 不满足=显式跳过+标注(跳过≠失败),绝不静默降级放行。min_core 不在生成期裁决——生成面锁最新精确版,
-// min_core 由装载闸(运行时 hostGateReason)兜底,声明面形状由 check.mjs 校验。
+// 不满足=显式跳过+标注(跳过≠失败),绝不静默降级放行。min_core_version 不在生成期裁决——生成面锁最新精确版,
+// min_core_version 由装载闸(运行时 hostGateReason)兜底,声明面形状由 check.mjs 校验。
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";

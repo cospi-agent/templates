@@ -11,21 +11,21 @@
       "permissions": ["channel", "http"],
       "transport": "webhook",
       "requires_host": [],
-      "min_core": "0.4.6"
+      "min_core_version": "0.4.6"
     },
     {
       "name": "slack",
       "permissions": ["channel", "http"],
       "transport": "webhook",
       "requires_host": [],
-      "min_core": "0.4.6"
+      "min_core_version": "0.4.6"
     },
     {
       "name": "discord",
       "permissions": ["channel", "http"],
       "transport": "webhook",
       "requires_host": [],
-      "min_core": "0.4.6"
+      "min_core_version": "0.4.6"
     }
   ],
   "piExtensions": [],
