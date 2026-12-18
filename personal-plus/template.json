@@ -17,21 +17,6 @@
       "manifest_version": 1
     },
     {
-      "name": "archive",
-      "permissions": [
-        "cron"
-      ],
-      "requires_host": [
-        "local-process"
-      ],
-      "min_core_version": "0.4.6",
-      "note": "本地进程面(现行实现含本地 git 归档导出;SessionStore 口径/去 Git 化收窄后随 manifest 同步)",
-      "config": {
-        "interval_s": 900,
-        "sessions": true
-      }
-    },
-    {
       "name": "console",
       "module": "plugins/console.ts",
       "permissions": [
@@ -46,6 +31,22 @@
     }
   ],
   "marketPlugins": [
+    {
+      "name": "archive",
+      "default": true,
+      "permissions": [
+        "cron"
+      ],
+      "requires_host": [
+        "local-process"
+      ],
+      "min_core_version": "0.4.6",
+      "note": "本地 git 脱敏归档(自主仓迁出,#63)",
+      "config": {
+        "interval_s": 900,
+        "sessions": true
+      }
+    },
     {
       "name": "self-review",
       "permissions": [

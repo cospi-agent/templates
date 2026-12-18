@@ -41,7 +41,7 @@
       "transport": "webhook",
       "requires_host": [],
       "min_core_version": "0.4.6",
-      "note": "webhook 型;报告卡 toolTrace 结构化渲染、worker 报告按 sessionKey 并入 live 卡、turn 错误态显式(cospi#86)"
+      "note": "webhook 型;输出契约 v2(主仓 #128/#130/#131):单形态 send(OutputDoc|string),stream(若实现)只吃整份快照,渲染归渠道自己"
     },
     {
       "name": "slack",
@@ -52,7 +52,7 @@
       "transport": "webhook",
       "requires_host": [],
       "min_core_version": "0.4.6",
-      "note": "webhook 型;报告卡 toolTrace 结构化渲染、worker 报告按 sessionKey 并入 live 卡、turn 错误态显式(cospi#86)"
+      "note": "webhook 型;输出契约 v2(主仓 #128/#130/#131):单形态 send(OutputDoc|string),stream(若实现)只吃整份快照,渲染归渠道自己"
     },
     {
       "name": "discord",
