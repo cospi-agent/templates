@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "name": "msg-organizer",
+  "description": "消息整理员(基础数字员工模板,个人档扩展):聊天降噪→待办/上升点名→一屏摘要;chat-digest 主链 + 日摘/长文/周报协作,telegram/discord 入站",
+  "target": "local",
+  "marketPlugins": [
+    {
+      "name": "telegram",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    },
+    {
+      "name": "discord",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    },
+    {
+      "name": "self-review",
+      "permissions": [
+        "cron",
+        "submit"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.3.0",
+      "config": {
+        "interval_s": 86400,
+        "alias": "worker"
+      },
+      "note": "定期复盘",
+      "default": true
+    },
+    {
+      "name": "skill-distill",
+      "permissions": [
+        "events",
+        "cron",
+        "submit"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.4.6",
+      "note": "Skill 自动提炼",
+      "default": true
+    }
+  ],
+  "channelChoices": [
+    {
+      "name": "telegram",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    },
+    {
+      "name": "discord",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    }
+  ],
+  "skillChoices": [
+    {
+      "name": "chat-digest",
+      "default": true,
+      "note": "聊天降噪+待办/上升点名+一屏摘要(本包主链)"
+    },
+    {
+      "name": "daily-brief",
+      "default": true,
+      "note": "晨/晚收口"
+    },
+    {
+      "name": "reading-digest",
+      "default": true,
+      "note": "长文摘要"
+    },
+    {
+      "name": "weekly-report",
+      "default": false,
+      "note": "周报(可选)"
+    }
+  ],
+  "piExtensions": [],
+  "configTemplates": [],
+  "envVars": [],
+  "overlay": []
+}

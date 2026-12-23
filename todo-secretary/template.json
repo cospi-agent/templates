@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "todo-secretary",
+  "description": "待办秘书(基础数字员工模板,个人档扩展):聊天里抽待办、追办、回销——todo-capture 主链 + 日摘/会议纪要协作,telegram/discord 入站",
+  "target": "local",
+  "marketPlugins": [
+    {
+      "name": "telegram",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    },
+    {
+      "name": "discord",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    },
+    {
+      "name": "self-review",
+      "permissions": [
+        "cron",
+        "submit"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.3.0",
+      "config": {
+        "interval_s": 86400,
+        "alias": "worker"
+      },
+      "note": "定期复盘",
+      "default": true
+    },
+    {
+      "name": "skill-distill",
+      "permissions": [
+        "events",
+        "cron",
+        "submit"
+      ],
+      "requires_host": [],
+      "min_core_version": "0.4.6",
+      "note": "Skill 自动提炼",
+      "default": true
+    }
+  ],
+  "channelChoices": [
+    {
+      "name": "telegram",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    },
+    {
+      "name": "discord",
+      "permissions": [
+        "channel",
+        "http"
+      ],
+      "transport": "webhook",
+      "requires_host": [],
+      "min_core_version": "0.4.6"
+    }
+  ],
+  "skillChoices": [
+    {
+      "name": "todo-capture",
+      "default": true,
+      "note": "待办抽:从聊天抽待办→带验收落票→追办→回销;不臆造不重记"
+    },
+    {
+      "name": "daily-brief",
+      "default": true,
+      "note": "晨/晚收口:待办+工单+归档摘要(与 todo-capture 同族)"
+    },
+    {
+      "name": "meeting-notes",
+      "default": true,
+      "note": "会议/语音转写+行动项落点"
+    }
+  ],
+  "piExtensions": [],
+  "configTemplates": [],
+  "envVars": [],
+  "overlay": []
+}

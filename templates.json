@@ -3,6 +3,8 @@
   "templates": {
     "ops-oncall": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "ops-oncall" },
     "personal-plus": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "personal-plus" },
-    "cf-workers": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "cf-workers" }
+    "cf-workers": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "cf-workers" },
+    "todo-secretary": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "todo-secretary" },
+    "msg-organizer": { "repo": "https://github.com/cospi-agent/templates.git", "ref": "main", "subdir": "msg-organizer" }
   }
 }
