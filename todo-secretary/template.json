@@ -12,7 +12,12 @@
       ],
       "transport": "webhook",
       "requires_host": [],
-      "min_core_version": "0.4.6"
+      "min_core_version": "0.4.6",
+      "source": {
+        "kind": "marketplace",
+        "ref": "file:telegram.ts",
+        "version": "1.0.7"
+      }
     },
     {
       "name": "discord",
@@ -22,7 +27,12 @@
       ],
       "transport": "webhook",
       "requires_host": [],
-      "min_core_version": "0.4.6"
+      "min_core_version": "0.4.6",
+      "source": {
+        "kind": "marketplace",
+        "ref": "file:discord.ts",
+        "version": "1.0.7"
+      }
     },
     {
       "name": "self-review",
@@ -37,7 +47,12 @@
         "alias": "worker"
       },
       "note": "定期复盘",
-      "default": true
+      "default": true,
+      "source": {
+        "kind": "marketplace",
+        "ref": "file:self-review.ts",
+        "version": "1.0.1"
+      }
     },
     {
       "name": "skill-distill",
@@ -49,7 +64,12 @@
       "requires_host": [],
       "min_core_version": "0.4.6",
       "note": "Skill 自动提炼",
-      "default": true
+      "default": true,
+      "source": {
+        "kind": "marketplace",
+        "ref": "file:skill-distill.ts",
+        "version": "1.0.1"
+      }
     }
   ],
   "channelChoices": [

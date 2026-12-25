@@ -14,7 +14,12 @@
       "requires_host": [],
       "min_core_version": "0.4.4",
       "manifest_version": 1,
-      "note": "内嵌 WebApp 路由/页面(内置件 edge-ok);workers 目标可选(入口 fetch 面 + Static Assets 承接页面)"
+      "note": "内嵌 WebApp 路由/页面(内置件 edge-ok);workers 目标可选(入口 fetch 面 + Static Assets 承接页面)",
+      "source": {
+        "kind": "main",
+        "ref": "webapp.ts",
+        "version": "1.0.1"
+      }
     },
     {
       "name": "console",
@@ -27,7 +32,12 @@
       "requires_host": [],
       "min_core_version": "0.4.4",
       "manifest_version": 1,
-      "note": "控制台输出面(内置件 edge-ok);workers 目标可选"
+      "note": "控制台输出面(内置件 edge-ok);workers 目标可选",
+      "source": {
+        "kind": "main",
+        "ref": "console.ts",
+        "version": "1.0.1"
+      }
     }
   ],
   "marketPlugins": [],

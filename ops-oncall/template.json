@@ -14,7 +14,12 @@
       "requires_host": [],
       "min_core_version": "0.4.4",
       "manifest_version": 1,
-      "note": "内嵌 WebApp 路由/页面(内置件 edge-ok);workers 目标可选(入口 fetch 面 + Static Assets 承接页面)"
+      "note": "内嵌 WebApp 路由/页面(内置件 edge-ok);workers 目标可选(入口 fetch 面 + Static Assets 承接页面)",
+      "source": {
+        "kind": "main",
+        "ref": "webapp.ts",
+        "version": "1.0.1"
+      }
     },
     {
       "name": "console",
@@ -27,7 +32,12 @@
       "requires_host": [],
       "min_core_version": "0.4.4",
       "manifest_version": 1,
-      "note": "控制台输出面(内置件 edge-ok);workers 目标可选"
+      "note": "控制台输出面(内置件 edge-ok);workers 目标可选",
+      "source": {
+        "kind": "main",
+        "ref": "console.ts",
+        "version": "1.0.1"
+      }
     }
   ],
   "marketPlugins": [
@@ -40,7 +50,12 @@
       "requires_host": [],
       "min_core_version": "0.4.6",
       "note": "漂移/预算/故障告警",
-      "default": true
+      "default": true,
+      "source": {
+        "kind": "marketplace",
+        "ref": "file:ops-alert.ts",
+        "version": "1.0.3"
+      }
     },
     {
       "name": "approval-im",
@@ -53,7 +68,12 @@
       "requires_host": [],
       "min_core_version": "0.4.6",
       "note": "审批消费插件",
-      "default": true
+      "default": true,
+      "source": {
+        "kind": "marketplace",
+        "ref": "file:approval-im.ts",
+        "version": "1.0.3"
+      }
     }
   ],
   "channelChoices": [
